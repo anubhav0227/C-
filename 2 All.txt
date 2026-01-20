@@ -1,0 +1,230 @@
+#include <iostream>
+using namespace std;
+
+class Box {
+    int length, breadth, height;
+
+public:
+    // Input function
+    void input() {
+        cout << "Enter length, breadth, height: ";
+        cin >> length >> breadth >> height;
+    }
+
+    // Calculate volume
+    int volume() {
+        return length * breadth * height;
+    }
+
+    // > operator
+    bool operator>(Box b) {
+        return volume() > b.volume();
+    }
+
+    // < operator
+    bool operator<(Box b) {
+        return volume() < b.volume();
+    }
+
+    // == operator
+    bool operator==(Box b) {
+        return volume() == b.volume();
+    }
+
+    // != operator
+    bool operator!=(Box b) {
+        return volume() != b.volume();
+    }
+
+    // + operator (add dimensions)
+    Box operator+(Box b) {
+        Box temp;
+        temp.length = length + b.length;
+        temp.breadth = breadth + b.breadth;
+        temp.height = height + b.height;
+        return temp;
+    }
+
+    // ++ operator (prefix)
+    Box operator++() {
+        length++;
+        breadth++;
+        height++;
+        return *this;
+    }
+
+    // Display function
+    void display() {
+        cout << "Length: " << length
+             << " Breadth: " << breadth
+             << " Height: " << height
+             << " Volume: " << volume() << endl;
+    }
+};
+
+int main() {
+    Box b1, b2, b3;
+
+    cout << "Enter Box 1 dimensions\n";
+    b1.input();
+
+    cout << "Enter Box 2 dimensions\n";
+    b2.input();
+
+    // Compare using >
+    if (b1 > b2)
+        cout << "Box 1 has greater volume\n";
+    else
+        cout << "Box 2 has greater volume\n";
+
+    // Compare using ==
+    if (b1 == b2)
+        cout << "Both boxes have equal volume\n";
+    else
+        cout << "Boxes have different volume\n";
+
+    // Add two boxes
+    b3 = b1 + b2;
+    cout << "\nAfter adding Box 1 and Box 2:\n";
+    b3.display();
+
+    // Increment box
+    ++b1;
+    cout << "\nAfter incrementing Box 1:\n";
+    b1.display();
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+/* ================= BASE CLASS ================= */
+class Person {
+protected:
+    string name;
+
+public:
+    Person() {
+        name = "Unknown";
+    }
+
+    void setName(string n) {
+        name = n;
+    }
+
+    void showName() {
+        cout << "Name: " << name << endl;
+    }
+
+    ~Person() {
+        // Destructor
+    }
+};
+
+/* ================= DERIVED CLASS ================= */
+class Student : public Person {
+    int roll;
+    int *marks;        // Dynamic memory
+    int subjects;
+
+public:
+    // Constructor
+    Student() {
+        roll = 0;
+        subjects = 3;
+        marks = new int[subjects];
+    }
+
+    // Function Overloading
+    void input() {
+        cout << "Enter Roll No: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter marks of " << subjects << " subjects:\n";
+        for (int i = 0; i < subjects; i++)
+            cin >> marks[i];
+    }
+
+    void input(int r, string n) {
+        roll = r;
+        name = n;
+        for (int i = 0; i < subjects; i++)
+            marks[i] = 0;
+    }
+
+    int totalMarks() {
+        int sum = 0;
+        for (int i = 0; i < subjects; i++)
+            sum += marks[i];
+        return sum;
+    }
+
+    float averageMarks() {
+        return totalMarks() / (float)subjects;
+    }
+
+    // Operator Overloading
+    bool operator>(Student s) {
+        return totalMarks() > s.totalMarks();
+    }
+
+    void display() {
+        cout << "\nRoll No: " << roll << endl;
+        cout << "Name: " << name << endl;
+        cout << "Marks: ";
+        for (int i = 0; i < subjects; i++)
+            cout << marks[i] << " ";
+        cout << "\nTotal: " << totalMarks();
+        cout << "\nAverage: " << averageMarks() << endl;
+    }
+
+    // Destructor
+    ~Student() {
+        delete[] marks;
+    }
+};
+
+/* ================= MAIN FUNCTION ================= */
+int main() {
+    int n;
+    cout << "Enter number of students: ";
+    cin >> n;
+
+    // Array of Objects
+    Student *s = new Student[n];
+
+    cout << "\n--- Enter Student Details ---\n";
+    for (int i = 0; i < n; i++) {
+        cout << "\nStudent " << i + 1 << endl;
+        s[i].input();
+    }
+
+    cout << "\n--- Student Details ---\n";
+    for (int i = 0; i < n; i++)
+        s[i].display();
+
+    // Operator Overloading Demo
+    if (n >= 2) {
+        cout << "\n--- Comparing Student 1 and Student 2 ---\n";
+        if (s[0] > s[1])
+            cout << "Student 1 has higher marks\n";
+        else
+            cout << "Student 2 has higher marks\n";
+    }
+
+    delete[] s;
+    return 0;
+}

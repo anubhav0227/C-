@@ -1,0 +1,431 @@
+#include <iostream>
+using namespace std;
+
+class Statistics {
+public:
+    // Average of two integers
+    int average(int a, int b) {
+        return (a + b) / 2;
+    }
+
+    // Average of three float numbers
+    float average(float a, float b, float c) {
+        return (a + b + c) / 3;
+    }
+
+    // Average of integer array
+    float average(int arr[], int size) {
+        int sum = 0;
+        for (int i = 0; i < size; i++) {
+            sum += arr[i];
+        }
+        return (float)sum / size;
+    }
+};
+
+int main() {
+    Statistics s;
+
+    int arr[] = {10, 20, 30, 40};
+
+    cout << "Average of 2 integers: " << s.average(10, 20) << endl;
+    cout << "Average of 3 floats: " << s.average(10.5f, 20.5f, 30.5f) << endl;
+    cout << "Average of array: " << s.average(arr, 4) << endl;
+
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+protected:
+    int vehicleId;
+    string brand;
+    float price;
+
+public:
+    void inputDetails() {
+        cout << "Enter Vehicle ID: ";
+        cin >> vehicleId;
+        cout << "Enter Brand: ";
+        cin >> brand;
+        cout << "Enter Price: ";
+        cin >> price;
+    }
+
+    void displayDetails() {
+        cout << "Vehicle ID: " << vehicleId << endl;
+        cout << "Brand: " << brand << endl;
+        cout << "Price: " << price << endl;
+    }
+};
+
+class ElectricVehicle : public Vehicle {
+    float batteryCapacity;
+    float chargingTime;
+
+public:
+    void inputDetails() {
+        Vehicle::inputDetails();
+        cout << "Enter Battery Capacity (kWh): ";
+        cin >> batteryCapacity;
+        cout << "Enter Charging Time (hours): ";
+        cin >> chargingTime;
+    }
+
+    void displayDetails() {
+        Vehicle::displayDetails();
+        cout << "Battery Capacity: " << batteryCapacity << " kWh" << endl;
+        cout << "Charging Time: " << chargingTime << " hours" << endl;
+    }
+
+    bool isFastAndPowerful() {
+        return (batteryCapacity > 50 && chargingTime < 2);
+    }
+};
+
+int main() {
+    ElectricVehicle ev[3];
+
+    // Input
+    for (int i = 0; i < 3; i++) {
+        cout << "\nEnter details for Electric Vehicle " << i + 1 << endl;
+        ev[i].inputDetails();
+    }
+
+    // Display all
+    cout << "\n--- All Electric Vehicles ---\n";
+    for (int i = 0; i < 3; i++) {
+        ev[i].displayDetails();
+        cout << endl;
+    }
+
+    // Filtered display
+    cout << "\n--- Vehicles with Battery > 50 kWh and Charging Time < 2 hrs ---\n";
+    for (int i = 0; i < 3; i++) {
+        if (ev[i].isFastAndPowerful()) {
+            ev[i].displayDetails();
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Appliance {
+protected:
+    int applianceID;
+    string brand;
+    float price;
+
+public:
+    void input() {
+        cout << "Enter Appliance ID: ";
+        cin >> applianceID;
+        cout << "Enter Brand: ";
+        cin >> brand;
+        cout << "Enter Price: ";
+        cin >> price;
+    }
+
+    void display() {
+        cout << "ID: " << applianceID << endl;
+        cout << "Brand: " << brand << endl;
+        cout << "Price: " << price << endl;
+    }
+};
+
+class SmartAppliance : public Appliance {
+    string connectivityType;
+    int warrantyYears;
+
+public:
+    void input() {
+        Appliance::input();
+        cout << "Enter Connectivity Type: ";
+        cin >> connectivityType;
+        cout << "Enter Warranty Years: ";
+        cin >> warrantyYears;
+    }
+
+    void display() {
+        Appliance::display();
+        cout << "Connectivity: " << connectivityType << endl;
+        cout << "Warranty: " << warrantyYears << " years" << endl;
+    }
+
+    int getWarranty() {
+        return warrantyYears;
+    }
+};
+
+int main() {
+    SmartAppliance sa[3];
+
+    for (int i = 0; i < 3; i++) {
+        cout << "\nEnter details of Appliance " << i + 1 << endl;
+        sa[i].input();
+    }
+
+    cout << "\n--- Appliances with Warranty > 2 Years ---\n";
+    for (int i = 0; i < 3; i++) {
+        if (sa[i].getWarranty() > 2) {
+            sa[i].display();
+            cout << endl;
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Box {
+    int length, breadth, height;
+
+public:
+    void input() {
+        cout << "Enter length, breadth, height: ";
+        cin >> length >> breadth >> height;
+    }
+
+    int volume() {
+        return length * breadth * height;
+    }
+
+    bool operator>(Box b) {
+        return volume() > b.volume();
+    }
+};
+
+int main() {
+    Box b1, b2;
+
+    cout << "Enter Box 1 dimensions\n";
+    b1.input();
+
+    cout << "Enter Box 2 dimensions\n";
+    b2.input();
+
+    if (b1 > b2)
+        cout << "Box 1 has greater volume";
+    else
+        cout << "Box 2 has greater volume";
+
+    return 0;
+}
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class ElectronicItem {
+protected:
+    string itemName;
+    float weight;
+    string originCity;
+
+public:
+    void input() {
+        cout << "Enter Item Name: ";
+        cin >> itemName;
+        cout << "Enter Weight: ";
+        cin >> weight;
+        cout << "Enter Origin City: ";
+        cin >> originCity;
+    }
+
+    void display() {
+        cout << "Item Name: " << itemName << endl;
+        cout << "Weight: " << weight << endl;
+        cout << "Origin City: " << originCity << endl;
+    }
+};
+
+class HomeAppliance : public ElectronicItem {
+    int powerRating;
+    float recyclablePlasticPercent;
+
+public:
+    void input() {
+        ElectronicItem::input();
+        cout << "Enter Power Rating: ";
+        cin >> powerRating;
+        cout << "Enter Recyclable Plastic %: ";
+        cin >> recyclablePlasticPercent;
+    }
+
+    void display() {
+        ElectronicItem::display();
+        cout << "Power Rating: " << powerRating << endl;
+        cout << "Recyclable Plastic: " << recyclablePlasticPercent << "%" << endl;
+    }
+
+    bool isHighlyRecyclable() {
+        return recyclablePlasticPercent > 70;
+    }
+};
+
+class MobileDevice : public ElectronicItem {
+    int batteryCapacity;
+    bool hasScreenCrack;
+
+public:
+    void input() {
+        ElectronicItem::input();
+        cout << "Enter Battery Capacity (mAh): ";
+        cin >> batteryCapacity;
+        cout << "Has Screen Crack (1-Yes / 0-No): ";
+        cin >> hasScreenCrack;
+    }
+
+    void display() {
+        ElectronicItem::display();
+        cout << "Battery Capacity: " << batteryCapacity << " mAh" << endl;
+        cout << "Screen Crack: " << (hasScreenCrack ? "Yes" : "No") << endl;
+    }
+
+    bool highBattery() {
+        return batteryCapacity > 3000;
+    }
+};
+
+int main() {
+    HomeAppliance ha[2];
+    MobileDevice md[2];
+
+    cout << "\n--- Enter Home Appliance Details ---\n";
+    for (int i = 0; i < 2; i++) {
+        ha[i].input();
+    }
+
+    cout << "\n--- Enter Mobile Device Details ---\n";
+    for (int i = 0; i < 2; i++) {
+        md[i].input();
+    }
+
+    cout << "\n--- Mobile Devices with Battery > 3000 mAh ---\n";
+    for (int i = 0; i < 2; i++) {
+        if (md[i].highBattery()) {
+            md[i].display();
+            cout << endl;
+        }
+    }
+
+    int count = 0;
+    for (int i = 0; i < 2; i++) {
+        if (ha[i].isHighlyRecyclable()) {
+            count++;
+        }
+    }
+
+    cout << "Count of Home Appliances with >70% recyclable plastic: " << count << endl;
+
+    return 0;
+}
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class TaxCalculator {
+public:
+    void calculateTax(int income) {
+        cout << "Tax: " << income * 0.10 << endl;
+    }
+
+    void calculateTax(int income, int age) {
+        if (age < 60)
+            cout << "Tax: " << income * 0.10 << endl;
+        else
+            cout << "Tax: " << income * 0.05 << endl;
+    }
+
+    void calculateTax(double income) {
+        cout << "Tax: " << income * 0.15 << endl;
+    }
+};
+
+int main() {
+    TaxCalculator t;
+
+    t.calculateTax(50000);
+    t.calculateTax(50000, 65);
+    t.calculateTax(50000.50);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Complex {
+    int r, i;
+
+public:
+    void input() {
+        cin >> r >> i;
+    }
+
+    Complex operator+(Complex c) {
+        Complex temp;
+        temp.r = r + c.r;
+        temp.i = i + c.i;
+        return temp;
+    }
+
+    void display() {
+        cout << r << " + " << i << "i" << endl;
+    }
+};
+
+int main() {
+    Complex c1, c2, c3;
+
+    cout << "Enter first complex number: ";
+    c1.input();
+
+    cout << "Enter second complex number: ";
+    c2.input();
+
+    c3 = c1 + c2;
+
+    cout << "Sum = ";
+    c3.display();
+    return 0;
+}
